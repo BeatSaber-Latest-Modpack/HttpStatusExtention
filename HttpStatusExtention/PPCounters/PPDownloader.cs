@@ -22,10 +22,10 @@ namespace HttpStatusExtention.PPCounters
         //ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*ﾟ+｡｡+ﾟ*｡+ﾟ ﾟ+｡*
         #region // メンバ変数
         private const string URI_PREFIX = "https://cdn.pulselane.dev/";
-        private const string ACCSABER_URL = "https://api.accsaber.com/";
+        private const string ACCSABER_URL = "https://api.accsaber.com/v1/";
         private const string PP_FILE_NAME = "raw_pp.json";
         private const string CURVE_FILE_NAME = "curves.json";
-        private const string ACCSABER_RANKED_MAPS = "ranked-maps";
+        private const string ACCSABER_RANKED_MAPS = "maps/difficulties/all";
 
         private static readonly ReadOnlyDictionary<string, RawPPData> EmptyRowPPs = new ReadOnlyDictionary<string, RawPPData>(new Dictionary<string, RawPPData>());
         private readonly TaskCompletionSource<bool> _initialization = new TaskCompletionSource<bool>();

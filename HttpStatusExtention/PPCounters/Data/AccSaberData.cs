@@ -46,15 +46,50 @@ namespace HttpStatusExtention.PPCounters
                 if (string.IsNullOrEmpty(rankedMap.songHash) || string.IsNullOrEmpty(rankedMap.difficulty)) {
                     continue;
                 }
-                try {
-                    var id = rankedMap.songHash.ToUpper();
-                    var beatmapDifficulty = SongDataUtils.GetDifficulty(rankedMap.difficulty);
-                    var songID = new SongID(id, beatmapDifficulty);
-                    this._rankedMaps[songID] = rankedMap.complexity;
+                // SongID は譜面特性を持たないため Standard 以外は除外する (省略時は Standard)。
+                if (!string.IsNullOrEmpty(rankedMap.characteristic)
+                    && !string.Equals(rankedMap.characteristic, "Standard", StringComparison.OrdinalIgnoreCase)) {
+                    continue;
                 }
-                catch (Exception) {
-                    // 不明な難易度などは無視する。
+                if (!TryParseDifficulty(rankedMap.difficulty, out var beatmapDifficulty)) {
+                    // 不明な難易度は無視する。
+                    continue;
                 }
+                var id = rankedMap.songHash.ToUpper();
+                var songID = new SongID(id, beatmapDifficulty);
+                this._rankedMaps[songID] = rankedMap.complexity;
+            }
+        }
+
+        /// <summary>
+        /// AccSaber Reloaded API の難易度 ("EXPERT_PLUS" 等の列挙名、または 1/3/5/7/9 の数値) を変換する。
+        /// </summary>
+        private static bool TryParseDifficulty(string difficulty, out BeatmapDifficulty result)
+        {
+            result = BeatmapDifficulty.Easy;
+            switch (difficulty.Replace("_", "").ToLower()) {
+                case "easy":
+                case "1":
+                    result = BeatmapDifficulty.Easy;
+                    return true;
+                case "normal":
+                case "3":
+                    result = BeatmapDifficulty.Normal;
+                    return true;
+                case "hard":
+                case "5":
+                    result = BeatmapDifficulty.Hard;
+                    return true;
+                case "expert":
+                case "7":
+                    result = BeatmapDifficulty.Expert;
+                    return true;
+                case "expertplus":
+                case "9":
+                    result = BeatmapDifficulty.ExpertPlus;
+                    return true;
+                default:
+                    return false;
             }
         }
     }
