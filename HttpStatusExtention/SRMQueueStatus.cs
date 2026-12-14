@@ -2,7 +2,6 @@
 using HttpSiraStatus.Interfaces;
 using HttpSiraStatus.Util;
 using HttpStatusExtention.HarmonyPathces;
-using IPA.Loader;
 using System;
 using System.Reflection;
 using Zenject;
@@ -22,12 +21,13 @@ namespace HttpStatusExtention
 
         public void Initialize()
         {
-            if (PluginManager.GetPlugin("Song Request Manager V2") == null) {
-                return;
-            }
             try {
+                // SongRequestManagerV2 未導入時はアセンブリ解決を行わない。
+                var configType = SRMConigPatch.GetRequestBotConfigType();
+                if (configType == null) {
+                    return;
+                }
                 SRMConigPatch.OnQueueStatusChanged += this.SRMConigPatch_OnQueueStatusChanged;
-                var configType = Type.GetType("SongRequestManagerV2.Configuration.RequestBotConfig, SongRequestManagerV2");
                 var instanceProperty = configType?.GetProperty("Instance", BindingFlags.Static | BindingFlags.Public);
                 var instance = instanceProperty?.GetValue(configType);
                 var queueStatusProperty = configType?.GetProperty("RequestQueueOpen", BindingFlags.Instance | BindingFlags.Public);
