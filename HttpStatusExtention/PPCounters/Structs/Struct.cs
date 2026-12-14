@@ -154,11 +154,22 @@ namespace HttpStatusExtention.PPCounters
         }
     }
 
+    /// <summary>
+    /// AccSaber Reloaded API (v1) の maps/difficulties/all の要素。
+    /// AccSaber プラグインの AccSaberBasicDifficulty に準拠。
+    /// difficulty は "EASY" / "NORMAL" / "HARD" / "EXPERT" / "EXPERT_PLUS" (または 1/3/5/7/9)。
+    /// categoryCode は "true_acc" / "standard_acc" / "tech_acc"。
+    /// characteristic は省略時 Standard。
+    /// </summary>
     public class AccSaberRankedMap
     {
-        public string difficulty;
+        public string id;
         public string songHash;
+        public string songName;
+        public string difficulty;
+        public string characteristic;
         public float complexity;
+        public string categoryCode;
     }
 
     public class Leaderboards
